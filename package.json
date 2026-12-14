@@ -1,0 +1,27 @@
+{
+  "name": "word-witness",
+  "version": "1.0.0",
+  "description": "Auditable, tie-aware word error attribution with local Knolo policy receipts.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "evidence": "node bin/pack.mjs",
+    "verify": "node bin/verify.mjs",
+    "replay": "node bin/pack.mjs --check",
+    "demo": "node bin/score.mjs example/turn.json --index 1",
+    "viewer": "node bin/viewer.mjs",
+    "check": "npm test && npm run verify && npm run replay && node bin/viewer.mjs --check && node bin/score.mjs example/turn.json --check example/report.json"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

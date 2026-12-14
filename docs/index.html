@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Word Witness · Alignment lab</title>
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #172e34;
+  --sub: #526669;
+  --fine: #d9e1db;
+  --green: #0d6257;
+  --deep: #123e40;
+  --mint: #ceefdf;
+  --warm: #f8e5bd;
+  --paper: #f7f8f2;
+  --white: #fff;
+  --sans: Inter, 'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif;
+  --mono: 'SFMono-Regular', Consolas, monospace;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  font: 15px/1.55 var(--sans);
+  color: var(--ink);
+}
+main {
+  max-width: 1180px;
+  width: 90%;
+  margin: auto;
+  padding-bottom: 50px;
+}
+header,
+.brand,
+.badge,
+.introduction,
+.sheet-top,
+.bar,
+.stepper,
+.metrics,
+.legend,
+button,
+.chooser,
+#ranges,
+#alternatives {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.introduction,
+.sheet-top,
+.bar {
+  justify-content: space-between;
+}
+header {
+  padding: 23px 0 20px;
+  border-bottom: 1px solid var(--fine);
+}
+.brand {
+  font-weight: 730;
+  letter-spacing: -0.7px;
+  font-size: 21px;
+}
+.badge {
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+  gap: 9px;
+}
+.badge span {
+  width: 8px;
+  height: 8px;
+  background: #15846d;
+  border-radius: 100%;
+  box-shadow: 0 0 0 4px #d6efe2;
+}
+.introduction {
+  margin: 30px 0 26px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+h1,
+h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.044em;
+  line-height: 1.13;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 52px);
+}
+h2 {
+  font-size: clamp(24px, 2.4vw, 31px);
+  margin: 13px 0 8px;
+}
+p {
+  margin: 7px 0 0;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+button,
+select,
+input {
+  font: 600 14px var(--sans);
+  color: var(--ink);
+  border: 1px solid #cad5cf;
+  padding: 9px 14px;
+  background: white;
+  border-radius: 9px;
+}
+input {
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  min-height: 39px;
+  justify-content: center;
+  gap: 7px;
+}
+button:not(:disabled):hover,
+select:hover {
+  border-color: var(--green);
+  background: #e3f6ee;
+  color: #103839;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+:focus-visible {
+  outline: 3px solid #cd7824;
+  outline-offset: 3px;
+}
+.chooser,
+#edit label {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 600;
+}
+.chooser select {
+  max-width: 100%;
+  height: 42px;
+}
+.sheet,
+article,
+form {
+  border-radius: 19px;
+  background: white;
+  border: 1px solid var(--fine);
+  box-shadow: 0 4px 14px #1a453805;
+}
+form:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px 20px;
+  align-items: end;
+  margin: 0 0 18px;
+  padding: 21px 26px;
+}
+form input {
+  margin-top: 5px;
+}
+form p {
+  font-size: 13px;
+  grid-column: 1/-1;
+}
+#error {
+  color: #9c3c13;
+}
+#error:empty {
+  display: none;
+}
+.solid {
+  background: var(--deep);
+  color: white;
+}
+.sheet-top {
+  padding: 19px 30px;
+}
+.metrics {
+  gap: 0;
+  flex-wrap: wrap;
+  row-gap: 9px;
+  align-items: stretch;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  padding-right: 34px;
+  min-width: 120px;
+}
+.metric + .metric {
+  border-left: 1px solid var(--fine);
+  padding-left: 32px;
+}
+.kicker,
+.metric span,
+.side {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+.metric b {
+  font-size: 25px;
+  letter-spacing: -0.75px;
+  line-height: 1.17;
+  font-variant-numeric: tabular-nums;
+  max-width: 29vw;
+  overflow-wrap: anywhere;
+}
+.graph {
+  border-block: 1px solid #e6ebe5;
+  background:
+    radial-gradient(#c6d5cc70 0.82px, transparent 0.85px) 0 0/16px 16px,
+    #fafcf8;
+  overflow-x: auto;
+  position: relative;
+}
+.diagram {
+  position: relative;
+  height: 224px;
+}
+.diagram svg {
+  position: absolute;
+  inset: 0;
+}
+.side {
+  position: absolute;
+  left: 30px;
+  line-height: 40px;
+  font-size: 10px;
+  letter-spacing: 1.05px;
+}
+.word {
+  display: block;
+  position: absolute;
+  transform: translateX(-50%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  height: 44px;
+  padding: 0 6px;
+  font-weight: 620;
+  box-shadow: 0 2px 1px #1a47300a;
+}
+.word.equal {
+  border-color: #adcabb;
+  background: #edf6f0;
+  color: #184e46;
+}
+.word.substitute {
+  border-color: #c9bfec;
+  background: #f2effe;
+  color: #52358e;
+}
+.word.gap {
+  border-color: #e3a053;
+  background: #fff2dc;
+  color: #924311;
+  border-style: dashed;
+}
+.word[aria-pressed='true'],
+.word[aria-pressed='true']:hover {
+  background: var(--deep);
+  color: white;
+  border: 2px solid var(--deep);
+  box-shadow: 0 0 0 4px #9cdac5;
+}
+.wordIndex {
+  position: absolute;
+  transform: translateX(-50%);
+  font: 12px var(--mono);
+  color: #566f71;
+}
+.curve {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke: #44977e;
+}
+.curve.possible {
+  stroke: #75928d;
+  stroke-width: 2.2;
+  stroke-dasharray: 4 6;
+}
+.curve.gap {
+  stroke: #c07b29;
+}
+.curve.substitute {
+  stroke: #8b73c9;
+}
+.gapmark {
+  fill: #fff4df;
+  stroke: #c07b29;
+  stroke-width: 2;
+}
+.emptyrow {
+  position: absolute;
+  left: 140px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.bar {
+  padding: 12px 26px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.legend {
+  font-size: 12px;
+  color: var(--sub);
+  gap: 21px;
+  flex-wrap: wrap;
+}
+.legend span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.legend span:before {
+  content: '';
+  width: 17px;
+  border-top: 3px solid #44977e;
+}
+.legend .gap:before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid #c07b29;
+  background: #fff4df;
+}
+.legend .substitute:before {
+  border-color: #8b73c9;
+}
+.legend .possible:before {
+  border-top: 2px dotted #688480;
+}
+.stepper {
+  gap: 10px;
+  max-width: 100%;
+}
+.stepper button {
+  font: 20px var(--sans);
+  padding: 3px;
+  min-width: 37px;
+  min-height: 35px;
+}
+output {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  max-width: 35vw;
+  text-align: center;
+}
+.twocol {
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  gap: 18px;
+  margin: 18px 0;
+}
+article {
+  padding: 25px 28px 26px;
+  min-width: 0;
+}
+.kicker {
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+.verdict {
+  background: var(--deep);
+  color: #f9fcf4;
+  border-color: var(--deep);
+}
+.verdict p {
+  color: #cee1da;
+}
+.verdict .kicker {
+  color: #9fe0cb;
+}
+#alternatives,
+#ranges {
+  flex-wrap: wrap;
+  margin-top: 19px;
+  gap: 8px;
+}
+#alternatives {
+  max-height: 171px;
+  overflow-y: auto;
+  padding: 4px;
+  margin-left: -4px;
+}
+#alternatives button {
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid #7faca5;
+  color: white;
+  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: normal;
+}
+#alternatives button:hover,
+#alternatives [aria-pressed='true'] {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--deep);
+}
+#alternatives button[aria-pressed='true']:before {
+  content: '✓';
+}
+#ranges span {
+  font-size: 13px;
+  padding: 8px 12px;
+  background: #eff3ed;
+  border-radius: 7px;
+  color: #40595a;
+}
+#ranges b {
+  color: var(--ink);
+}
+details {
+  margin: 24px 0 15px;
+  padding: 18px 0;
+  border-block: 1px solid var(--fine);
+}
+summary {
+  font-weight: 700;
+}
+summary span {
+  font-size: 13px;
+  margin-left: 12px;
+  color: var(--green);
+}
+#cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 18px 0 0;
+}
+#cards article {
+  padding: 20px;
+  font-size: 14px;
+}
+#cards p {
+  white-space: pre-line;
+}
+code,
+#root {
+  font: 12px/1.5 var(--mono);
+  display: inline-block;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#cards code {
+  white-space: pre-wrap;
+  display: block;
+  margin-top: 13px;
+  color: var(--green);
+}
+footer {
+  font-size: 13px;
+  color: var(--sub);
+}
+@media (max-width: 830px) {
+  .twocol,
+  #cards,
+  form:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .sheet-top {
+    padding: 16px 18px;
+    flex-wrap: wrap;
+  }
+  .metric {
+    min-width: 0;
+    padding-right: 15px;
+  }
+  .metric + .metric {
+    padding-left: 15px;
+  }
+  .metric b {
+    font-size: 21px;
+    max-width: 50vw;
+  }
+  .legend {
+    gap: 12px;
+  }
+  .side {
+    left: 16px;
+  }
+  article {
+    padding: 21px;
+  }
+  .bar {
+    padding: 12px 17px;
+  }
+  .introduction {
+    margin: 23px 0 18px;
+  }
+}
+@media (max-width: 510px) {
+  main {
+    width: 94%;
+  }
+  header {
+    padding: 16px 4px;
+  }
+  .introduction {
+    padding: 0 4px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .metric span,
+  .kicker {
+    letter-spacing: 0.85px;
+    font-size: 10px;
+  }
+  .stepper {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .legend {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .legend span:before {
+    width: 11px;
+  }
+  .word {
+    font-size: 15px;
+  }
+  .bar {
+    justify-content: center;
+  }
+  .sheet,
+  article,
+  form {
+    border-radius: 14px;
+  }
+  .twocol {
+    gap: 12px;
+    margin: 12px 0;
+  }
+  #editText {
+    font-size: 12px;
+    min-height: 34px;
+    padding: 5px 10px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#0f4746"/>
+            <g fill="none" stroke="#92e2ca" stroke-width="2.7" stroke-linecap="round">
+              <path d="M8 11 C8 18 12 18 12 25 M18 11 C18 18 12 18 12 25 M28 11 C28 18 24 18 24 25"/>
+            </g>
+            <g fill="#fffdf5"><circle cx="8" cy="10" r="2.6"/><circle cx="18" cy="10" r="2.6"/><circle cx="28" cy="10" r="2.6"/><circle cx="12" cy="26" r="2.6"/><circle cx="24" cy="26" r="2.6"/></g>
+          </svg>
+          Word Witness
+        </div>
+        <div class="badge"><span></span> Offline lab</div>
+      </header>
+      <div class="introduction">
+        <div>
+          <h1 id="question">Which “left” went missing?</h1>
+          <p>Compare every minimum-edit alignment. Select any word to inspect its evidence.</p>
+        </div>
+        <label class="chooser">Example
+          <select id="examples" aria-label="Choose an example"></select>
+        </label>
+      </div>
+      <form id="edit" hidden>
+        <label>Reference<input id="ref" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <label>Hypothesis<input id="hyp" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <button class="solid">Compare</button>
+        <p>Separate tokens with spaces. Case and punctuation count. Up to 256 tokens per side.</p>
+        <p id="error" role="alert"></p>
+      </form>
+      <section class="sheet" aria-label="Alignment explorer">
+        <div class="sheet-top">
+          <div class="metrics" id="metrics"></div>
+          <button id="editText" aria-expanded="false" aria-controls="edit">
+            <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l1-4L13 2l3 3-9 9zM10 5l3 3"/></svg>
+            Edit text
+          </button>
+        </div>
+        <div class="graph" id="graph" role="region" tabindex="0" aria-label="Token links, scroll horizontally for longer inputs"></div>
+        <div class="bar">
+          <div class="legend">
+            <span class="equal">Match</span><span class="substitute">Change</span>
+            <span class="gap">Gap</span><span class="possible">Alternative</span>
+          </div>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous alignment" title="Previous alignment">←</button>
+            <output id="counter" aria-live="polite"></output>
+            <button id="next" aria-label="Next alignment" title="Next alignment">→</button>
+          </div>
+        </div>
+      </section>
+      <div class="twocol">
+        <article class="verdict">
+          <div class="kicker" id="tokenTitle">Selected word</div>
+          <h2 id="claim" aria-live="polite"></h2>
+          <p id="why"></p>
+          <div id="alternatives"></div>
+        </article>
+        <article class="block">
+          <div class="kicker">Fixed evidence</div>
+          <h2 id="spanTitle"></h2>
+          <p id="span"></p>
+          <div id="ranges"></div>
+        </article>
+      </div>
+      <details id="sources">
+        <summary>Scoring policy <span>6 Knolo receipts</span></summary>
+        <p>The browser computes alignments locally. The references below were checked when the page was built. Run <code>npm run verify</code> in the repository to replay the shipped receipts. A receipt checks retrieval. It cannot certify a transcript or explain a speaker’s intent.</p>
+        <div id="cards"></div>
+        <p id="root"></p>
+      </details>
+      <footer>Zero-based token indices · Half-open spans · Path counts carry no probability.<br>Only text is compared. No audio or network access.</footer>
+    </main>
+    <script>
+      'use strict';
+      /**
+ * Exact unit-cost token alignment. Zero-based indices, half-open spans.
+ * No slicing into words here. The host owns tokenization and normalization.
+ */
+const LIMIT = 256;
+const names = ['equal', 'substitute', 'delete', 'insert'];
+
+function checked(tokens, field) {
+  if (!Array.isArray(tokens) || tokens.length > LIMIT) {
+    throw new TypeError(field + ' must be an array of at most ' + LIMIT + ' tokens');
+  }
+  const copy = Array.from(tokens);
+  for (const t of copy) {
+    if (typeof t !== 'string' || !t || t.length > 256 || /\s/u.test(t) || !t.isWellFormed()) {
+      throw new TypeError(
+        field + ' requires nonempty Unicode tokens without whitespace, up to 256 UTF-16 units each',
+      );
+    }
+  }
+  return copy;
+}
+
+function integerRank(raw, total) {
+  if (typeof raw === 'number' && !Number.isSafeInteger(raw)) throw new RangeError('unsafe rank');
+  if (
+    !['bigint', 'number', 'string'].includes(typeof raw) ||
+    !/^(0|[1-9]\d{0,255})$/.test(String(raw))
+  ) {
+    throw new RangeError('use a zero-based integer rank');
+  }
+  const rank = BigInt(raw);
+  if (rank >= total) throw new RangeError('rank is outside the optimal paths');
+  return rank;
+}
+
+/**
+ * A vertex (i,j) is a pair of consumed prefix lengths. Count optimal prefixes
+ * in row-major order and optimal suffixes in reverse order. Only exact ties
+ * contribute, including ties between equal-token matches and gaps.
+ */
+function analyze(input) {
+  const ref = checked(input?.reference, 'reference');
+  const hyp = checked(input?.hypothesis, 'hypothesis');
+  const n = ref.length,
+    m = hyp.length,
+    stride = m + 1,
+    end = (n + 1) * stride - 1;
+  const cells = end + 1;
+  const fwd = new Uint16Array(cells).fill(0xffff);
+  const rev = new Uint16Array(cells).fill(0xffff);
+  const prefixes = Array(cells).fill(0n),
+    suffixes = Array(cells).fill(0n);
+  const next = Array.from({ length: cells }, () => []);
+  const iOf = (v) => Math.floor(v / stride);
+  const jOf = (v) => v % stride;
+  function edge(v, w, op) {
+    const price = op === 'equal' ? 0 : 1;
+    next[v].push({ from: v, to: w, op, price });
+    const d = fwd[v] + price;
+    if (d < fwd[w]) {
+      fwd[w] = d;
+      prefixes[w] = 0n;
+    }
+    if (d === fwd[w]) prefixes[w] += prefixes[v];
+  }
+  fwd[0] = 0;
+  prefixes[0] = 1n;
+  for (let v = 0; v < end; v++) {
+    const i = iOf(v),
+      j = jOf(v);
+    if (i < n && j < m) edge(v, v + stride + 1, ref[i] === hyp[j] ? 'equal' : 'substitute');
+    if (i < n) edge(v, v + stride, 'delete');
+    if (j < m) edge(v, v + 1, 'insert');
+  }
+
+  const distance = fwd[end],
+    count = prefixes[end];
+  const minSubs = new Uint16Array(cells).fill(0xffff),
+    maxSubs = new Uint16Array(cells);
+  const predecessor = new Int32Array(cells).fill(-1);
+  minSubs[end] = 0;
+  rev[end] = 0;
+  suffixes[end] = 1n;
+  for (let v = end - 1; v >= 0; v--) {
+    for (const { to, price } of next[v]) {
+      const d = price + rev[to];
+      if (d < rev[v]) {
+        rev[v] = d;
+        suffixes[v] = 0n;
+      }
+      if (d === rev[v]) suffixes[v] += suffixes[to];
+    }
+    next[v] = next[v].filter((e) => fwd[v] + e.price + rev[e.to] === distance);
+    for (const { to, op } of next[v]) {
+      const s = Number(op === 'substitute');
+      minSubs[v] = Math.min(minSubs[v], s + minSubs[to]);
+      maxSubs[v] = Math.max(maxSubs[v], s + maxSubs[to]);
+      predecessor[to] = v;
+    }
+  }
+  if (suffixes[0] !== count || rev[0] !== distance) throw new Error('alignment count mismatch');
+
+  // For each edge, concatenate any shortest prefix, this edge, and any
+  // shortest suffix. Every alignment consumes each token exactly once.
+  const byRef = ref.map(() => []),
+    byHyp = hyp.map(() => []);
+  const anchors = [];
+  for (let v = 0; v <= end; v++) {
+    if (fwd[v] + rev[v] === distance && prefixes[v] * suffixes[v] === count) anchors.push(v);
+    for (const e of next[v]) {
+      if (e.op !== 'insert') byRef[iOf(v)].push(e);
+      if (e.op !== 'delete') byHyp[jOf(v)].push(e);
+    }
+  }
+  function explain(edges, side, k) {
+    const ops = new Map();
+    const alternatives = edges.map(({ from, to, op }) => {
+      const ways = prefixes[from] * suffixes[to];
+      ops.set(op, (ops.get(op) ?? 0n) + ways);
+      const gap = op === 'delete' || op === 'insert';
+      const at = side === 'reference' ? jOf(from) : iOf(from);
+      return { op, other: gap ? null : at, gap: gap ? at : null, paths: String(ways) };
+    });
+    if ([...ops.values()].reduce((a, b) => a + b, 0n) !== count)
+      throw new Error('support mismatch');
+    const invariant = ops.size === 1 ? [...ops.keys()][0] : null;
+    const supported = names
+      .filter((op) => ops.has(op))
+      .map((op) => ({ op, paths: String(ops.get(op)) }));
+    return {
+      index: k,
+      token: side === 'reference' ? ref[k] : hyp[k],
+      invariant,
+      alignmentFixed: alternatives.length === 1,
+      supported,
+      alternatives,
+    };
+  }
+
+  // Between consecutive mandatory vertices, total error cost is fixed.
+  // Solve S+D+I=cost and D-I=delta using the attainable extrema of S.
+  const blocks = [];
+  for (let z = 1; z < anchors.length; z++) {
+    const a = anchors[z - 1],
+      b = anchors[z];
+    const lo = minSubs[a] - minSubs[b],
+      hi = maxSubs[a] - maxSubs[b];
+    const cost = fwd[b] - fwd[a],
+      delta = iOf(b) - iOf(a) - (jOf(b) - jOf(a));
+    blocks.push({
+      reference: [iOf(a), iOf(b)],
+      hypothesis: [jOf(a), jOf(b)],
+      paths: String(prefixes[b] / prefixes[a]),
+      cost,
+      substitute: [lo, hi],
+      delete: [(cost - hi + delta) / 2, (cost - lo + delta) / 2],
+      insert: [(cost - hi - delta) / 2, (cost - lo - delta) / 2],
+    });
+  }
+  const summary = {
+    profile: 'tokens-exact-unit-v1',
+    distance,
+    words: n,
+    wer: n ? { numerator: distance, denominator: n } : null,
+    paths: String(count),
+    reference: byRef.map((e, i) => explain(e, 'reference', i)),
+    hypothesis: byHyp.map((e, j) => explain(e, 'hypothesis', j)),
+    blocks,
+  };
+  function describe({ op, from }) {
+    return { op, ref: op === 'insert' ? null : iOf(from), hyp: op === 'delete' ? null : jOf(from) };
+  }
+  // The order only affects the display, never the verdict.
+  function pathAt(raw = 0n) {
+    let rank = integerRank(raw, count),
+      v = 0;
+    const path = [];
+    while (v !== end) {
+      for (const e of next[v]) {
+        if (rank < suffixes[e.to]) {
+          path.push(describe(e));
+          v = e.to;
+          break;
+        }
+        rank -= suffixes[e.to];
+      }
+    }
+    return path;
+  }
+  // Pick an entire path constrained to pass through one support edge.
+  function witness(side, index, alternative = 0) {
+    if (
+      !['reference', 'hypothesis'].includes(side) ||
+      !Number.isInteger(index) ||
+      !Number.isInteger(alternative)
+    ) {
+      throw new RangeError('expected a side and two zero-based indices');
+    }
+    const e = (side === 'reference' ? byRef : byHyp)[index]?.[alternative];
+    if (!e) throw new RangeError('no such witness');
+    let v = e.from;
+    const route = [e];
+    while (v !== 0) {
+      const u = predecessor[v];
+      route.push(next[u].find((h) => h.to === v));
+      v = u;
+    }
+    route.reverse();
+    v = e.to;
+    while (v !== end) {
+      const h = next[v][0];
+      route.push(h);
+      v = h.to;
+    }
+    let rank = 0n;
+    for (const h of route) {
+      for (const a of next[h.from]) {
+        if (a === h) break;
+        rank += suffixes[a.to];
+      }
+    }
+    return { rank: String(rank), path: route.map(describe) };
+  }
+  return { summary, pathAt, witness };
+}
+
+      const evidence = {"pin":{"sha256":"4e3b893103c1d9e11d0b4d7f7a88a80e81920d0004054ea2e48cf78b45cf12db","stateRoot":"sha256-9e8e83e0c38b3c55ec29a5e495c4fd630ed989a1bffb77e911b95aaec51c8542"},"references":{"profile":{"source":"cards/profile.md","query":"exact token scoring","directive":"profile = tokens-exact-unit-v1","objectId":"sha256-e583ddf57599d3e56c11e5fddef8a03505119a98904b8b48fc70755c690fd690","bundle":"evidence/profile.receipt.json","bundleSha256":"sha256-fd1a8c3cf03f456cdb1899abf1b41b2a586f54dcd5b26547ae72ddbeac61550a","title":"Exact token scoring","text":"The scorer accepts two token arrays. Compare strings exactly in their supplied order. Apply no implicit word splitting, punctuation removal, case folding or Unicode normalization. A token match costs zero. A substitution, deletion or insertion costs one. Use global alignment with no free ends. Swapping adjacent tokens is not a single operation. Name this profile tokens-exact-unit-v1.\n\nIf the reference has n tokens and n is positive, report minimum cost divided by n. Keep the exact numerator and denominator. The ratio can exceed one. If n is zero, report the edit distance and leave WER undefined, even if both sides are empty."},"attribution":{"source":"cards/attribution.md","query":"unanimous operation attribution","directive":"operation = unanimous","objectId":"sha256-649cfd6c23b0c3733b887b10cd23746a11a84ddb37dcaee33794664b276b0a00","bundle":"evidence/attribution.receipt.json","bundleSha256":"sha256-dc825ee3a8713ef454842fdbade0b73d0cf83afcf0d098334947b4b573f6ea49","title":"Unanimous operation attribution","text":"First find every distinct operation supported at the queried token by any globally optimal alignment. Name one operation as forced only when the set has size one. Otherwise withhold the specific operation and show at least two minimum-cost alignments that disagree on it.\n\nA reference token can match, be substituted or be deleted. A hypothesis token can match, be substituted or be inserted. Two copies of the same word have different indices. If either copy can be the missing one, do not mark either copy as definitely missing."},"location":{"source":"cards/location.md","query":"counterpart location test","directive":"location = unique-edge","objectId":"sha256-091f946aa1425d542dcb842459340b348b67ac6c6a3379857ebf31bcfa3cdaae","bundle":"evidence/location.receipt.json","bundleSha256":"sha256-648bd122edebb9b12b0b6438069e0ac95cd7dc76f4aa3c5a159a3327cf2d06fc","title":"Counterpart location test","text":"An operation and its location are separate claims. Fix a partner index or a gap boundary only if every minimum-cost alignment consumes the selected token at that same edge. Otherwise expose the distinct locations and withhold the exact link, even if the operation itself is fixed.\n\nA deletion refers to a gap after j hypothesis tokens. An insertion refers to a gap after i reference tokens. Index tokens from zero and count the boundary before the first token as gap zero. In a one-word reference aligned to two identical words the reference must match, but either partner is possible."},"block":{"source":"cards/block.md","query":"mandatory span boundaries","directive":"span = consecutive-mandatory","objectId":"sha256-e593e59e36fd9679d0b80c779c5cdc5abfdc1466af731da6cb35b111d715fc75","bundle":"evidence/block.receipt.json","bundleSha256":"sha256-9a9d34c1ca722bd5dc8b4121b1871251192e0a66bedec6bdc253384fe11d9836","title":"Mandatory span boundaries","text":"For an uncertain token, find the consecutive alignment vertices on either side that occur on every shortest path. Each vertex records the number of tokens already consumed on each side. Quote both half-open spans. The difference in cumulative minimum cost is the exact error count for that whole block.\n\nGive the smallest and largest attainable counts for each operation in the block. These are marginal bounds. Intermediate values and arbitrary combinations of separately reported extrema may be impossible. A block can have a deletion without a uniquely deletable token."},"support":{"source":"cards/support.md","query":"exact path multiplicity","directive":"support = integer-count","objectId":"sha256-4b5f2107762fc1256921f3126566895198bdc66ea6cb08760ec2d5c03e6ea067","bundle":"evidence/support.receipt.json","bundleSha256":"sha256-44758ba45f21778b7f1b0023331d60a15eac8baaf329e3f014c95e0115bdc5ca","title":"Exact path multiplicity","text":"Count shortest edit paths as sequences of grid edges. A path traverses a supported edge when an optimal prefix reaches its start and an optimal suffix leaves its end. Multiply the two counts to obtain the edge support. Sum only mutually exclusive alternatives, such as different consuming edges for the same token.\n\nUse exact integers and return counts as decimal strings. Counts describe combinatorics. Do not turn them into probabilities, calibrated confidence or a majority vote. Even one valid dissenting path defeats a universal claim."},"scope":{"source":"cards/scope.md","query":"acoustic evidence boundary","directive":"speech = abstain","objectId":"sha256-6d77b47e43763e9fe5c1278542dfc8d41a4911bb251a834e992cf25488721d3a","bundle":"evidence/scope.receipt.json","bundleSha256":"sha256-b54d7a7151c5a30ca7cfdee2eb211b89febb395f5cf46972c3b71ed7f04ad217","title":"Acoustic evidence boundary","text":"Use alignment results to describe differences between the supplied text sequences. Withhold any claim that a person mispronounced, omitted or actually spoke a particular sound. A recognizer, the transcript, segmentation or normalization could be responsible. No waveform, phoneme trace or time information is supplied to this scorer.\n\nIf asked to diagnose a speaker, request a separate evidence source such as a time-aligned recording with permission for review. Never put user audio or private hypotheses in a public knowledge pack. A receipt checks retrieval integrity, while the local scorer computes the alignment."}}};
+      const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const draw = (parent, tag, attributes) => {
+  const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attributes)) item.setAttribute(k, v);
+  parent.append(item);
+  return item;
+};
+const demos = [
+  [
+    'Repeated word',
+    'Which “left” went missing?',
+    'turn left left by the oak',
+    'turn left by the elm',
+    'reference',
+    1,
+  ],
+  ['Fixed match', 'Which “go” is the match?', 'we go now', 'we go go now', 'reference', 1],
+  [
+    'Swapped words',
+    'Two changes or two gaps?',
+    'a blue kite flew',
+    'a kite blue flew',
+    'reference',
+    1,
+  ],
+  [
+    'Repeated in Chinese',
+    'Which “听” matches?',
+    '请 听 听 这 首 歌',
+    '请 听 这 首 歌',
+    'hypothesis',
+    1,
+  ],
+  ['Empty reference', 'Can we report an error rate?', '', 'take a break', 'hypothesis', 1],
+  ['Many paths', 'How big can a tie get?', 'go '.repeat(100), 'go '.repeat(50), 'reference', 25],
+];
+const labels = {
+  equal: 'Match',
+  substitute: 'Substitution',
+  delete: 'Deletion',
+  insert: 'Insertion',
+};
+const split = (line) => (line.trim() ? line.trim().split(/\s+/u) : []);
+const sides = ['reference', 'hypothesis'];
+const plural = (n, what) => String(n) + ' ' + what + (String(n) === '1' ? '' : 's');
+const range = ([a, b]) => (a === b ? String(a) : a + '–' + b);
+const interval = ([a, b]) => '[' + a + ', ' + b + ')';
+const choice = $('examples');
+let engine, summary, side, index, rank;
+function load(title, ref, hyp, which, i) {
+  engine = analyze({ reference: split(ref), hypothesis: split(hyp) });
+  summary = engine.summary;
+  rank = 0n;
+  side = which ?? (summary.reference.length ? 'reference' : 'hypothesis');
+  index = i ?? 0;
+  $('question').textContent = title;
+  $('ref').value = ref;
+  $('hyp').value = hyp;
+  const { distance, wer, paths } = summary;
+  $('metrics').replaceChildren();
+  for (const [label, value] of [
+    ['Edits', distance],
+    ['Word error rate', wer ? wer.numerator + ' / ' + wer.denominator : 'Undefined'],
+    ['Optimal paths', paths],
+  ]) {
+    const metric = el('div', 'metric');
+    metric.append(el('span', '', label), el('b', '', value));
+    $('metrics').append(metric);
+  }
+  $('graph').scrollLeft = 0;
+  refresh(true);
+}
+
+function diagram(path, center) {
+  const graph = $('graph'),
+    width = graph.clientWidth;
+  const previous = graph.scrollLeft;
+  const focus = graph.contains(document.activeElement) && document.activeElement !== graph;
+  const compact = width < 680;
+  const padding = compact ? 64 : 131;
+  const n = Math.max(1, summary.reference.length, summary.hypothesis.length);
+  const spacing = Math.max(compact ? 72 : 103, Math.min(158, (width - padding - 23) / n));
+  const size = Math.max(width, Math.ceil(n * spacing + padding + 23));
+  const middle = padding + (size - padding - 23) / 2;
+  const x = (which, i) => middle + spacing * (i - (summary[which].length - 1) / 2);
+  const board = el('div', 'diagram');
+  board.style.width = size + 'px';
+  const svg = draw(board, 'svg', { width: size, height: 224, 'aria-hidden': 'true' });
+  const positions = { reference: [], hypothesis: [] };
+  const active = summary[side][index];
+  let ri = 0,
+    hi = 0;
+  const edges = path.map(({ op, ref, hyp }) => {
+    const segment = { op, ref, hyp, ri, hi };
+    if (ref !== null) positions.reference[ri++] = segment;
+    if (hyp !== null) positions.hypothesis[hi++] = segment;
+    return segment;
+  });
+  // Draw a gap at the actual boundary between adjacent token centres.
+  function link({ op, ref, hyp, ri, hi }, muted = false) {
+    const a = x('reference', ref ?? ri - 0.5),
+      b = x('hypothesis', hyp ?? hi - 0.5);
+    const y1 = ref === null ? 71 : 68,
+      y2 = hyp === null ? 153 : 156;
+    const klass = muted ? 'possible' : ['equal', 'substitute'].includes(op) ? op : 'gap';
+    draw(svg, 'path', {
+      d: 'M' + a + ' ' + y1 + ' C' + a + ' 113 ' + b + ' 111 ' + b + ' ' + y2,
+      class: 'curve ' + klass,
+    });
+    if (ref === null || hyp === null) {
+      draw(svg, 'circle', {
+        cx: ref === null ? a : b,
+        cy: ref === null ? y1 : y2,
+        r: 5,
+        class: 'gapmark',
+      });
+    }
+  }
+  const here = positions[side][index];
+  const matches = (alt) =>
+    here &&
+    alt.op === here.op &&
+    (side === 'reference' ? here.hi : here.ri) === (alt.other ?? alt.gap);
+  for (const alt of active?.alternatives ?? []) {
+    if (matches(alt)) continue;
+    const isRef = side === 'reference',
+      other = alt.other ?? alt.gap;
+    link(
+      {
+        op: alt.op,
+        ref: isRef ? index : alt.other,
+        hyp: isRef ? alt.other : index,
+        ri: isRef ? index : other,
+        hi: isRef ? other : index,
+      },
+      true,
+    );
+  }
+  for (const e of edges) link(e);
+  let selected;
+  for (const which of sides) {
+    const top = which === 'reference' ? 27 : 153;
+    const label = el('div', 'side', compact ? which.slice(0, 3) : which);
+    label.style.top = top + 'px';
+    board.append(label);
+    if (!summary[which].length) {
+      const empty = el('span', 'emptyrow', '∅');
+      empty.style.top = top + 6 + 'px';
+      empty.style.left = middle + 10 + 'px';
+      board.append(empty);
+    }
+    for (const t of summary[which]) {
+      const { op } = positions[which][t.index];
+      const left = x(which, t.index) + 'px';
+      const on = side === which && index === t.index;
+      const button = el(
+        'button',
+        'word ' + (['insert', 'delete'].includes(op) ? 'gap' : op),
+        t.token,
+      );
+      button.dir = 'auto';
+      button.title = which + ' ' + t.index + ' · ' + t.token + ' · ' + labels[op];
+      button.setAttribute('aria-label', button.title);
+      button.setAttribute('aria-pressed', String(on));
+      Object.assign(button.style, {
+        top: top + 'px',
+        left,
+        width: Math.min(117, spacing * 0.8) + 'px',
+      });
+      button.onclick = () => {
+        index = t.index;
+        side = which;
+        refresh(false);
+      };
+      const number = el('span', 'wordIndex', t.index);
+      number.setAttribute('aria-hidden', 'true');
+      Object.assign(number.style, { top: (which === 'reference' ? 6 : 203) + 'px', left });
+      board.append(button, number);
+      if (on) selected = button;
+    }
+  }
+  graph.replaceChildren(board);
+  graph.scrollLeft = center && active ? x(side, index) - width / 2 : previous;
+  if (focus) selected?.focus({ preventScroll: true });
+  return matches;
+}
+
+function refresh(center = false) {
+  const path = engine.pathAt(rank);
+  const current = diagram(path, center);
+  $('counter').textContent = 'Path ' + (rank + 1n) + ' of ' + summary.paths;
+  $('prev').disabled = $('next').disabled = summary.paths === '1';
+  const item = summary[side][index];
+  const choices = $('alternatives'),
+    ranges = $('ranges');
+  const focused = choices.contains(document.activeElement);
+  const scroll = choices.scrollTop;
+  choices.replaceChildren();
+  ranges.replaceChildren();
+  if (!item) {
+    $('tokenTitle').textContent = 'Empty pair';
+    $('claim').textContent = 'No token to inspect';
+    $('why').textContent = 'The empty alignment costs zero. WER has a zero denominator.';
+    $('spanTitle').textContent = 'No spans';
+    $('span').textContent = 'Edit either text to add a word.';
+    return;
+  }
+  $('tokenTitle').textContent = side + ' [' + index + '] · “' + item.token + '”';
+  const fixed = item.alignmentFixed;
+  $('claim').textContent = !item.invariant
+    ? 'The operation is uncertain'
+    : !fixed
+      ? labels[item.invariant] + ' is certain, location varies'
+      : labels[item.invariant] + ' on every path';
+  $('why').textContent = !item.invariant
+    ? 'Equally good paths disagree about this word. Pick a link below to see a witness.'
+    : !fixed
+      ? 'Every path agrees on a ' +
+        labels[item.invariant].toLowerCase() +
+        '. Select a link to compare locations.'
+      : 'All minimum-edit paths place this word at the same link.';
+  for (const [i, alt] of item.alternatives.entries()) {
+    const name =
+      labels[alt.op] +
+      ' · ' +
+      (alt.other === null
+        ? 'gap ' + alt.gap
+        : (side === 'reference' ? 'hyp ' : 'ref ') + alt.other);
+    const button = el('button', '', name + ' · ' + plural(alt.paths, 'path'));
+    const on = current(alt);
+    button.setAttribute('aria-pressed', String(on));
+    button.title = plural(alt.paths, 'path') + ' use this link';
+    button.setAttribute('aria-label', name + ' on ' + plural(alt.paths, 'path'));
+    button.onclick = () => {
+      rank = BigInt(engine.witness(side, index, i).rank);
+      refresh(true);
+    };
+    choices.append(button);
+    if (focused && on) button.focus({ preventScroll: true });
+  }
+  if (focused) choices.scrollTop = scroll;
+  const block = summary.blocks.find((b) => b[side][0] <= index && index < b[side][1]);
+  $('spanTitle').textContent = plural(block.cost, 'edit') + ' in this span';
+  $('span').textContent =
+    'Reference ' +
+    interval(block.reference) +
+    ' · Hypothesis ' +
+    interval(block.hypothesis) +
+    '. ' +
+    plural(block.paths, 'local path') +
+    '.';
+  for (const op of ['delete', 'insert', 'substitute']) {
+    const pill = el('span', '', labels[op] + 's ');
+    pill.append(el('b', '', range(block[op])));
+    ranges.append(pill);
+  }
+  if (block.substitute[0] !== block.substitute[1]) {
+    ranges.append(
+      el('p', '', 'Each range gives separate endpoints. Some combinations are impossible.'),
+    );
+  }
+}
+
+function editing(value) {
+  $('edit').hidden = !value;
+  $('editText').setAttribute('aria-expanded', String(value));
+  $('error').textContent = '';
+  if (value) $('ref').focus();
+}
+demos.forEach(([label], i) => choice.add(new Option(label, String(i))));
+const custom = new Option('Custom text', 'custom');
+choice.add(custom);
+choice.onchange = () => {
+  if (choice.value === 'custom') {
+    editing(true);
+    return;
+  }
+  editing(false);
+  load(...demos[Number(choice.value)].slice(1));
+};
+$('editText').onclick = () => editing($('edit').hidden);
+$('edit').onsubmit = (event) => {
+  event.preventDefault();
+  try {
+    load('What can the text tell us?', $('ref').value, $('hyp').value);
+    choice.value = 'custom';
+    editing(false);
+  } catch (e) {
+    $('error').textContent = e.message;
+  }
+};
+for (const [id, step] of [
+  ['prev', -1n],
+  ['next', 1n],
+]) {
+  $(id).onclick = () => {
+    const limit = BigInt(summary.paths);
+    rank = (rank + step + limit) % limit;
+    refresh();
+  };
+}
+for (const r of Object.values(evidence.references)) {
+  const card = el('article');
+  card.append(
+    el('strong', '', r.title),
+    el('p', '', r.text),
+    el('code', '', r.bundle + '\n' + r.bundleSha256),
+  );
+  $('cards').append(card);
+}
+$('root').textContent = 'Pinned state root · ' + evidence.pin.stateRoot;
+let resize;
+window.addEventListener('resize', () => {
+  clearTimeout(resize);
+  resize = setTimeout(() => refresh(true), 80);
+});
+load(...demos[0].slice(1));
+
+    </script>
+  </body>
+</html>

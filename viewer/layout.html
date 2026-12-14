@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Word Witness · Alignment lab</title>
+    <style>/*STYLES*/</style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#0f4746"/>
+            <g fill="none" stroke="#92e2ca" stroke-width="2.7" stroke-linecap="round">
+              <path d="M8 11 C8 18 12 18 12 25 M18 11 C18 18 12 18 12 25 M28 11 C28 18 24 18 24 25"/>
+            </g>
+            <g fill="#fffdf5"><circle cx="8" cy="10" r="2.6"/><circle cx="18" cy="10" r="2.6"/><circle cx="28" cy="10" r="2.6"/><circle cx="12" cy="26" r="2.6"/><circle cx="24" cy="26" r="2.6"/></g>
+          </svg>
+          Word Witness
+        </div>
+        <div class="badge"><span></span> Offline lab</div>
+      </header>
+      <div class="introduction">
+        <div>
+          <h1 id="question">Which “left” went missing?</h1>
+          <p>Compare every minimum-edit alignment. Select any word to inspect its evidence.</p>
+        </div>
+        <label class="chooser">Example
+          <select id="examples" aria-label="Choose an example"></select>
+        </label>
+      </div>
+      <form id="edit" hidden>
+        <label>Reference<input id="ref" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <label>Hypothesis<input id="hyp" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <button class="solid">Compare</button>
+        <p>Separate tokens with spaces. Case and punctuation count. Up to 256 tokens per side.</p>
+        <p id="error" role="alert"></p>
+      </form>
+      <section class="sheet" aria-label="Alignment explorer">
+        <div class="sheet-top">
+          <div class="metrics" id="metrics"></div>
+          <button id="editText" aria-expanded="false" aria-controls="edit">
+            <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l1-4L13 2l3 3-9 9zM10 5l3 3"/></svg>
+            Edit text
+          </button>
+        </div>
+        <div class="graph" id="graph" role="region" tabindex="0" aria-label="Token links, scroll horizontally for longer inputs"></div>
+        <div class="bar">
+          <div class="legend">
+            <span class="equal">Match</span><span class="substitute">Change</span>
+            <span class="gap">Gap</span><span class="possible">Alternative</span>
+          </div>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous alignment" title="Previous alignment">←</button>
+            <output id="counter" aria-live="polite"></output>
+            <button id="next" aria-label="Next alignment" title="Next alignment">→</button>
+          </div>
+        </div>
+      </section>
+      <div class="twocol">
+        <article class="verdict">
+          <div class="kicker" id="tokenTitle">Selected word</div>
+          <h2 id="claim" aria-live="polite"></h2>
+          <p id="why"></p>
+          <div id="alternatives"></div>
+        </article>
+        <article class="block">
+          <div class="kicker">Fixed evidence</div>
+          <h2 id="spanTitle"></h2>
+          <p id="span"></p>
+          <div id="ranges"></div>
+        </article>
+      </div>
+      <details id="sources">
+        <summary>Scoring policy <span>6 Knolo receipts</span></summary>
+        <p>The browser computes alignments locally. The references below were checked when the page was built. Run <code>npm run verify</code> in the repository to replay the shipped receipts. A receipt checks retrieval. It cannot certify a transcript or explain a speaker’s intent.</p>
+        <div id="cards"></div>
+        <p id="root"></p>
+      </details>
+      <footer>Zero-based token indices · Half-open spans · Path counts carry no probability.<br>Only text is compared. No audio or network access.</footer>
+    </main>
+    <script>
+      'use strict';
+      /*ENGINE*/
+      /*REFERENCES*/
+      /*INTERFACE*/
+    </script>
+  </body>
+</html>

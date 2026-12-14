@@ -1,0 +1,221 @@
+{
+  "version": "word-witness-v1",
+  "inputSha256": "06a6eeb477ea82ec6c57eb8ca5c32fd81de5db5e2a717067c0e99a6bafa7c041",
+  "score": {
+    "profile": "tokens-exact-unit-v1",
+    "distance": 2,
+    "words": 6,
+    "wer": {
+      "numerator": 2,
+      "denominator": 6
+    },
+    "paths": "2",
+    "rules": [
+      "profile",
+      "support"
+    ]
+  },
+  "selected": {
+    "side": "reference",
+    "index": 1,
+    "token": "left",
+    "operation": {
+      "forced": null,
+      "support": [
+        {
+          "op": "equal",
+          "paths": "1"
+        },
+        {
+          "op": "delete",
+          "paths": "1"
+        }
+      ],
+      "rules": [
+        "attribution",
+        "support"
+      ]
+    },
+    "location": {
+      "forced": null,
+      "options": [
+        {
+          "op": "equal",
+          "other": 1,
+          "gap": null,
+          "paths": "1"
+        },
+        {
+          "op": "delete",
+          "other": null,
+          "gap": 1,
+          "paths": "1"
+        }
+      ],
+      "rules": [
+        "location",
+        "support"
+      ]
+    },
+    "span": {
+      "reference": [
+        1,
+        3
+      ],
+      "hypothesis": [
+        1,
+        2
+      ],
+      "paths": "2",
+      "cost": 1,
+      "substitute": [
+        0,
+        0
+      ],
+      "delete": [
+        1,
+        1
+      ],
+      "insert": [
+        0,
+        0
+      ],
+      "rules": [
+        "block"
+      ]
+    },
+    "witnesses": [
+      {
+        "rank": "0",
+        "path": [
+          {
+            "op": "equal",
+            "ref": 0,
+            "hyp": 0
+          },
+          {
+            "op": "equal",
+            "ref": 1,
+            "hyp": 1
+          },
+          {
+            "op": "delete",
+            "ref": 2,
+            "hyp": null
+          },
+          {
+            "op": "equal",
+            "ref": 3,
+            "hyp": 2
+          },
+          {
+            "op": "equal",
+            "ref": 4,
+            "hyp": 3
+          },
+          {
+            "op": "substitute",
+            "ref": 5,
+            "hyp": 4
+          }
+        ]
+      },
+      {
+        "rank": "1",
+        "path": [
+          {
+            "op": "equal",
+            "ref": 0,
+            "hyp": 0
+          },
+          {
+            "op": "delete",
+            "ref": 1,
+            "hyp": null
+          },
+          {
+            "op": "equal",
+            "ref": 2,
+            "hyp": 1
+          },
+          {
+            "op": "equal",
+            "ref": 3,
+            "hyp": 2
+          },
+          {
+            "op": "equal",
+            "ref": 4,
+            "hyp": 3
+          },
+          {
+            "op": "substitute",
+            "ref": 5,
+            "hyp": 4
+          }
+        ]
+      }
+    ]
+  },
+  "speech": {
+    "decision": "abstain",
+    "reason": "Only text was compared.",
+    "rules": [
+      "scope"
+    ]
+  },
+  "pin": {
+    "sha256": "4e3b893103c1d9e11d0b4d7f7a88a80e81920d0004054ea2e48cf78b45cf12db",
+    "stateRoot": "sha256-9e8e83e0c38b3c55ec29a5e495c4fd630ed989a1bffb77e911b95aaec51c8542"
+  },
+  "references": {
+    "profile": {
+      "source": "cards/profile.md",
+      "query": "exact token scoring",
+      "directive": "profile = tokens-exact-unit-v1",
+      "objectId": "sha256-e583ddf57599d3e56c11e5fddef8a03505119a98904b8b48fc70755c690fd690",
+      "bundle": "evidence/profile.receipt.json",
+      "bundleSha256": "sha256-fd1a8c3cf03f456cdb1899abf1b41b2a586f54dcd5b26547ae72ddbeac61550a"
+    },
+    "attribution": {
+      "source": "cards/attribution.md",
+      "query": "unanimous operation attribution",
+      "directive": "operation = unanimous",
+      "objectId": "sha256-649cfd6c23b0c3733b887b10cd23746a11a84ddb37dcaee33794664b276b0a00",
+      "bundle": "evidence/attribution.receipt.json",
+      "bundleSha256": "sha256-dc825ee3a8713ef454842fdbade0b73d0cf83afcf0d098334947b4b573f6ea49"
+    },
+    "location": {
+      "source": "cards/location.md",
+      "query": "counterpart location test",
+      "directive": "location = unique-edge",
+      "objectId": "sha256-091f946aa1425d542dcb842459340b348b67ac6c6a3379857ebf31bcfa3cdaae",
+      "bundle": "evidence/location.receipt.json",
+      "bundleSha256": "sha256-648bd122edebb9b12b0b6438069e0ac95cd7dc76f4aa3c5a159a3327cf2d06fc"
+    },
+    "block": {
+      "source": "cards/block.md",
+      "query": "mandatory span boundaries",
+      "directive": "span = consecutive-mandatory",
+      "objectId": "sha256-e593e59e36fd9679d0b80c779c5cdc5abfdc1466af731da6cb35b111d715fc75",
+      "bundle": "evidence/block.receipt.json",
+      "bundleSha256": "sha256-9a9d34c1ca722bd5dc8b4121b1871251192e0a66bedec6bdc253384fe11d9836"
+    },
+    "support": {
+      "source": "cards/support.md",
+      "query": "exact path multiplicity",
+      "directive": "support = integer-count",
+      "objectId": "sha256-4b5f2107762fc1256921f3126566895198bdc66ea6cb08760ec2d5c03e6ea067",
+      "bundle": "evidence/support.receipt.json",
+      "bundleSha256": "sha256-44758ba45f21778b7f1b0023331d60a15eac8baaf329e3f014c95e0115bdc5ca"
+    },
+    "scope": {
+      "source": "cards/scope.md",
+      "query": "acoustic evidence boundary",
+      "directive": "speech = abstain",
+      "objectId": "sha256-6d77b47e43763e9fe5c1278542dfc8d41a4911bb251a834e992cf25488721d3a",
+      "bundle": "evidence/scope.receipt.json",
+      "bundleSha256": "sha256-b54d7a7151c5a30ca7cfdee2eb211b89febb395f5cf46972c3b71ed7f04ad217"
+    }
+  }
+}

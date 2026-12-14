@@ -1,0 +1,4 @@
+{
+  "reference": ["turn", "left", "left", "by", "the", "oak"],
+  "hypothesis": ["turn", "left", "by", "the", "elm"]
+}
